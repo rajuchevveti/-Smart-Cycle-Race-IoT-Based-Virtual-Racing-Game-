@@ -1,0 +1,267 @@
+:root {
+    --bg-primary: #111827; /* bg-gray-900 */
+    --bg-cockpit: #1f2937; /* bg-gray-800 */
+    --border-color: rgba(56, 189, 248, 0.2); /* lightBlue-400 with opacity */
+    --accent-glow: #0ea5e9; /* sky-500 */
+    --accent-teal: #14b8a6; /* teal-500 */
+    --text-primary: #e5e7eb; /* gray-200 */
+    --text-secondary: #9ca3af; /* gray-400 */
+    --font-data: 'Orbitron', sans-serif;
+    --font-label: 'Roboto', sans-serif;
+}
+
+body {
+    font-family: var(--font-label);
+    background-color: var(--bg-primary);
+    background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%239ca3af" fill-opacity="0.04"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+}
+
+.cockpit {
+    width: 100%;
+    max-width: 1200px;
+    background: var(--bg-cockpit);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 0 40px rgba(14, 165, 233, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.cockpit-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    position: relative;
+}
+
+.cockpit-header h1 {
+    font-family: var(--font-data);
+    font-size: 2rem;
+    color: var(--text-primary);
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.status-light {
+    position: absolute;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--accent-teal);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-teal);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 24px;
+}
+
+.panel { display: flex; flex-direction: column; gap: 16px; }
+
+/* Left & Right Panels Styling */
+.stat-box, .leaderboard, .minimap, .manual-control {
+    background: rgba(17, 24, 39, 0.5);
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+h3 {
+    font-family: var(--font-label);
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+.stat-box p {
+    font-family: var(--font-data);
+    font-size: 2rem;
+    color: var(--text-primary);
+}
+.stat-box p span { color: var(--accent-teal); text-shadow: 0 0 8px var(--accent-teal); }
+.leaderboard ul { list-style: none; padding: 0; }
+.leaderboard li { display: flex; align-items: center; padding: 6px 0; font-size: 0.9rem; border-bottom: 1px solid var(--border-color); }
+.leaderboard li:last-child { border: none; }
+.leaderboard li span { color: var(--text-secondary); margin-right: 12px; width: 20px; text-align: center; }
+.leaderboard li small { margin-left: auto; color: var(--text-secondary); font-family: var(--font-data); }
+.leaderboard li.player-1 { color: var(--accent-teal); font-weight: bold; }
+
+/* Center Panel: Gauges */
+.center-panel { justify-content: center; align-items: center; }
+.gauge-container { 
+    position: relative; 
+    width: 400px; 
+    height: 400px; 
+}
+
+.gauge {
+    position: absolute;
+    border-radius: 50%;
+    background: #111827;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.speed-gauge {
+    width: 100%; /* Changed from 400px */
+    height: 100%; /* Changed from 400px */
+    border: 10px solid var(--bg-cockpit);
+    background-image: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.2) 100%),
+                      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3Cpath id='a' d='M80 200 A120 120 0 1 1 320 200'/%3E%3C/defs%3E%3Ctext fill='%239ca3af' font-size='16' font-family='Orbitron'%3E%3CtextPath href='%23a' startOffset='0%25' text-anchor='middle'%3E0%3C/textPath%3E%3CtextPath href='%23a' startOffset='20%25' text-anchor='middle'%3E20%3C/textPath%3E%3CtextPath href='%23a' startOffset='40%25' text-anchor='middle'%3E40%3C/textPath%3E%3CtextPath href='%23a' startOffset='60%25' text-anchor='middle'%3E60%3C/textPath%3E%3CtextPath href='%23a' startOffset='80%25' text-anchor='middle'%3E80%3C/textPath%3E%3CtextPath href='%23a' startOffset='100%25' text-anchor='middle'%3E100%3C/textPath%3E%3C/text%3E%3C/svg%3E");
+    background-size: cover;
+}
+.rpm-gauge {
+    width: 37.5%; /* Was 150px, now relative to parent */
+    height: 37.5%; /* Was 150px */
+    bottom: 7.5%; /* Was 30px */
+    right: 7.5%; /* Was 30px */
+    border: 5px solid var(--bg-cockpit);
+    background-color: var(--bg-primary);
+}
+
+.gauge-needle {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: bottom center;
+    background: var(--accent-glow);
+    box-shadow: 0 0 10px var(--accent-glow);
+    width: 4px;
+    border-radius: 2px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.speed-gauge .gauge-needle { height: 45%; }
+.rpm-gauge .gauge-needle { height: 40%; }
+.gauge-center-hub {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 5%; /* Relative size */
+    height: 5%; /* Relative size */
+    min-width: 15px;
+    min-height: 15px;
+    background: #4b5563; border-radius: 50%;
+    border: 2px solid #111827;
+}
+
+.gauge-readout { text-align: center; position: absolute; bottom: 15%; left: 50%; transform: translateX(-50%); }
+.gauge-readout span { font-family: var(--font-data); font-size: 4rem; color: var(--text-primary); line-height: 1; }
+.gauge-readout small { font-size: 1rem; color: var(--text-secondary); letter-spacing: 2px; }
+
+.gauge-readout-small { text-align: center; position: absolute; bottom: 16%; left: 50%; transform: translateX(-50%); }
+.gauge-readout-small span { font-family: var(--font-data); font-size: 1.5rem; color: var(--text-primary); line-height: 1; }
+.gauge-readout-small small { font-size: 0.6rem; color: var(--text-secondary); letter-spacing: 1px; }
+
+.minimap, .manual-control, .leaderboard, .stat-box { /* existing styles are fine */ }
+.track, input[type=range] { /* existing styles are fine */ }
+
+/* Race Mode Overlay styles */
+.race-overlay { /* existing styles are fine */ }
+.overlay-content h2, .overlay-content p { /* existing styles are fine */ }
+#countdown-text {
+    font-size: 15rem;
+    color: var(--text-primary);
+    text-shadow: 0 0 20px var(--accent-glow);
+    animation: countdown-zoom 1s infinite;
+}
+#restart-button {
+    font-family: var(--font-data);
+    font-size: 1.2rem;
+    padding: 12px 24px;
+    background: transparent;
+    border: 2px solid var(--accent-teal);
+    color: var(--accent-teal);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px var(--accent-teal);
+}
+
+#restart-button:hover {
+    background: var(--accent-teal);
+    color: var(--bg-primary);
+    box-shadow: 0 0 20px var(--accent-teal);
+}
+
+
+/* ==============================================
+--- NEW SECTION: RESPONSIVE DESIGN ---
+==============================================
+*/
+
+/* For Tablets and smaller desktops (up to 1024px) */
+@media (max-width: 1024px) {
+    .dashboard {
+        /* Change from 3 columns to a single stacking column */
+        grid-template-columns: 1fr;
+    }
+    .panel {
+        /* Ensure panels are ordered correctly when stacked */
+        order: 0;
+    }
+    .center-panel {
+        order: -1; /* Move the gauges to the top */
+    }
+    .cockpit {
+        padding: 16px;
+    }
+    .cockpit-header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* For Mobile devices (up to 768px) */
+@media (max-width: 768px) {
+    .gauge-container {
+        /* Make the gauge container scale with the screen width */
+        width: 90vw;
+        max-width: 350px; /* But don't let it get huge */
+        height: auto;
+        aspect-ratio: 1 / 1; /* Maintain a perfect circle */
+    }
+
+    .gauge-readout span {
+        /* Use clamp() for fluid typography */
+        /* min size, preferred size, max size */
+        font-size: clamp(2.5rem, 15vw, 4rem);
+    }
+    .gauge-readout small {
+        font-size: 0.8rem;
+    }
+     .gauge-readout-small span {
+        font-size: clamp(1rem, 5vw, 1.5rem);
+    }
+
+    .stat-box p {
+        font-size: 1.5rem;
+    }
+
+    .cockpit-header h1 {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+
+    /* Scale down the overlays for smaller screens */
+    #countdown-text {
+        font-size: clamp(8rem, 40vw, 15rem);
+    }
+    .overlay-content h2 {
+        font-size: clamp(2rem, 10vw, 4rem);
+    }
+     .overlay-content p {
+        font-size: clamp(1rem, 5vw, 2rem);
+    }
+}

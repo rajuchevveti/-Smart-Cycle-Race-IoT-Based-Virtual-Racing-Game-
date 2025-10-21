@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cycle Grand Prix - Cockpit View</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="cockpit">
+        <!-- Main Dashboard (remains the same) -->
+        <header class="cockpit-header">
+            <h1>CYCLE GRAND PRIX</h1>
+            <div class="status-light"></div>
+        </header>
+        <main class="dashboard">
+            <!-- All panels (left, center, right) remain exactly the same -->
+            <div class="panel left-panel">
+                <div class="stat-box">
+                    <h3>DISTANCE</h3>
+                    <p><span id="distance-value">0</span> m</p>
+                </div>
+                <div class="stat-box">
+                    <h3>LAP</h3>
+                    <p><span id="lap-value">1</span> / 3</p>
+                </div>
+                <div class="leaderboard">
+                    <h3>LEADERBOARD</h3>
+                    <ul id="leaderboard-list"></ul>
+                </div>
+            </div>
+            <div class="panel center-panel">
+                <div class="gauge-container">
+                    <div class="gauge speed-gauge">
+                        <div class="gauge-needle" id="speed-needle"></div>
+                        <div class="gauge-center-hub"></div>
+                        <div class="gauge-readout"><span id="speed-value">0</span><small>KM/H</small></div>
+                    </div>
+                    <div class="gauge rpm-gauge">
+                        <div class="gauge-needle" id="rpm-needle"></div>
+                        <div class="gauge-center-hub"></div>
+                        <div class="gauge-readout-small"><span id="rpm-value">0</span><small>RPM</small></div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel right-panel">
+                <div class="minimap">
+                    <h3>TRACK PROGRESS</h3>
+                    <div class="track">
+                        <div class="track-progress" id="track-progress"></div>
+                        <div class="car-icon" id="car-icon"></div>
+                    </div>
+                </div>
+                <div class="manual-control">
+                    <h3>MANUAL OVERRIDE</h3>
+                    <input type="range" id="rpm-slider" min="0" max="200" value="0">
+                </div>
+            </div>
+        </main>
+
+        <!-- NEW: Race Countdown Overlay -->
+        <div id="race-countdown-overlay" class="race-overlay">
+            <div class="overlay-content">
+                <p id="countdown-text">3</p>
+            </div>
+        </div>
+
+        <!-- NEW: Race Over Overlay -->
+        <div id="race-over-overlay" class="race-overlay hidden">
+            <div class="overlay-content">
+                <h2>RACE FINISHED</h2>
+                <p>Winner: <span id="winner-name"></span></p>
+                <button id="restart-button">RACE AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
